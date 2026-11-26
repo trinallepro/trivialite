@@ -1,368 +1,114 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a18">
-  <meta name="description" content="Le Théorème de la Trivialité Universelle (TTU), aussi appelé Théorème de Derischebourg : présentation, énoncé, démonstration et limites.">
-  <title>TTU — Théorème de la Trivialité Universelle</title>
-  <style>
-    :root {
-      --bg: #f4f6f2; --paper: #fff; --ink: #17231f; --muted: #64736c;
-      --green: #174f3e; --green2: #26765a; --mint: #dcece3; --line: #dce4de;
-      --dark: #101a18; --gold: #d9b66f; --shadow: 0 18px 50px rgba(19,43,33,.09);
-      --radius: 22px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
-    a { color: inherit; }
-    .nav { position: sticky; top: 0; z-index: 20; background: rgba(16,26,24,.94); backdrop-filter: blur(14px); color: #fff; border-bottom: 1px solid rgba(255,255,255,.1); }
-    .nav-inner { max-width: 1160px; margin: auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:850; letter-spacing:.06em; }
-    .brand-mark { width:36px; height:36px; border:1px solid rgba(255,255,255,.35); border-radius:11px; display:grid; place-items:center; color:var(--gold); font-weight:900; }
-    .nav-links { display:flex; gap:22px; align-items:center; }
-    .nav-links a { color:#d5dfd9; text-decoration:none; font-size:.88rem; }
-    .nav-links a:hover { color:#fff; }
-    .menu-btn { display:none; color:#fff; background:none; border:1px solid #53615b; border-radius:10px; padding:8px 11px; }
-    .hero { background: radial-gradient(circle at 78% 24%, rgba(56,126,94,.34), transparent 28%), linear-gradient(135deg,#101a18 0%,#173b30 62%,#1b4b3b 100%); color:#fff; overflow:hidden; position:relative; }
-    .hero:after { content:""; position:absolute; width:540px; height:540px; border:1px solid rgba(255,255,255,.09); border-radius:50%; right:-170px; top:-230px; box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02); }
-    .hero-inner { max-width:1160px; margin:auto; padding:100px 24px 105px; position:relative; z-index:1; }
-    .eyebrow { color:#b8d7c6; text-transform:uppercase; letter-spacing:.19em; font-size:.76rem; font-weight:800; }
-    h1 { font-size:clamp(2.8rem,7vw,5.7rem); line-height:.99; letter-spacing:-.065em; max-width:850px; margin:24px 0; }
-    h1 span { color:#a9d2b9; }
-    .hero p { color:#d4e2d9; max-width:650px; font-size:1.13rem; }
-    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 19px; border-radius:999px; text-decoration:none; font-weight:750; font-size:.92rem; transition:.2s; border:1px solid transparent; cursor:pointer; }
-    .btn-primary { background:#dcece3; color:#163b2e; }
-    .btn-primary:hover { transform:translateY(-2px); background:#fff; }
-    .btn-ghost { border-color:rgba(255,255,255,.35); color:#fff; }
-    .btn-ghost:hover { background:rgba(255,255,255,.1); }
-    .hero-meta { margin-top:55px; display:flex; gap:32px; flex-wrap:wrap; color:#adc2b6; font-size:.84rem; }
-    .hero-meta strong { display:block; color:#fff; font-size:.95rem; }
-    main { max-width:1160px; margin:auto; padding:0 24px 90px; }
-    .intro-strip { margin-top:-34px; position:relative; z-index:2; background:var(--paper); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:22px 26px; display:flex; gap:20px; align-items:center; }
-    .quote-mark { color:var(--green2); font-size:2.5rem; line-height:1; font-family:Georgia,serif; }
-    .intro-strip p { margin:0; font-size:1.06rem; font-weight:650; }
-    section { padding-top:88px; }
-    .section-head { max-width:720px; margin-bottom:30px; }
-    .kicker { color:var(--green2); text-transform:uppercase; font-weight:850; letter-spacing:.15em; font-size:.72rem; }
-    h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.045em; line-height:1.1; margin:10px 0 14px; }
-    .section-head p { color:var(--muted); margin:0; font-size:1.03rem; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-    .card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:27px; box-shadow:0 7px 25px rgba(20,50,37,.035); }
-    .card h3 { margin:0 0 10px; font-size:1.12rem; letter-spacing:-.02em; }
-    .card p { color:var(--muted); margin:0; }
-    .tag { display:inline-flex; padding:5px 10px; border-radius:999px; background:var(--mint); color:var(--green); font-size:.73rem; font-weight:850; margin-bottom:14px; }
-    .theorem { background:#e9f1eb; border:1px solid #cbded1; border-radius:var(--radius); padding:30px; text-align:center; }
-    .theorem .label { text-transform:uppercase; color:var(--green); letter-spacing:.14em; font-size:.72rem; font-weight:900; }
-    .formula { font-family: "Cambria Math", Georgia, serif; font-size:clamp(1.3rem,3vw,2rem); margin:17px 0 9px; color:#163d30; }
-    .formula small { display:block; font-size:.82rem; color:#557064; margin-top:13px; }
-    .proof { display:grid; gap:12px; counter-reset:proof; }
-    .proof-step { display:grid; grid-template-columns:48px 1fr; gap:16px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:19px 21px; }
-    .proof-step:before { counter-increment:proof; content:counter(proof); width:38px; height:38px; display:grid; place-items:center; background:var(--mint); color:var(--green); border-radius:12px; font-weight:900; }
-    .proof-step strong { display:block; margin-bottom:3px; }
-    .proof-step p { color:var(--muted); margin:0; }
-    .note { border-left:4px solid var(--gold); background:#fff9ed; padding:18px 21px; border-radius:0 14px 14px 0; color:#66522d; margin-top:18px; }
-    .demo { background:var(--dark); color:#fff; border-radius:var(--radius); padding:30px; overflow:hidden; }
-    .demo p { color:#b9c9c0; }
-    .demo-controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:22px 0; }
-    .demo-controls input { width:100px; border:1px solid #53665c; border-radius:10px; background:#1b2b25; color:white; padding:10px; font:inherit; }
-    .demo-controls button { border:0; border-radius:999px; padding:10px 16px; background:#dcece3; color:#163b2e; font-weight:800; cursor:pointer; }
-    .dots { display:flex; flex-wrap:wrap; gap:10px; min-height:58px; padding:18px; border:1px solid #40564a; border-radius:14px; background:#17251f; }
-    .dot { width:35px; height:35px; border-radius:50%; display:grid; place-items:center; color:#14382b; background:#b9d8c4; font-size:.78rem; font-weight:900; }
-    .arrow-note { color:#a9d2b9; font-size:.9rem; margin-top:14px; }
-    .table-wrap { overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:16px; }
-    table { border-collapse:collapse; width:100%; min-width:600px; }
-    th,td { text-align:left; padding:16px 18px; border-bottom:1px solid var(--line); vertical-align:top; }
-    th { background:#e8f0ea; color:#234c3c; font-size:.82rem; }
-    tr:last-child td { border-bottom:0; }
-    td { color:#52635a; font-size:.93rem; }
-    td:first-child { color:var(--ink); font-weight:650; }
-    .status { display:inline-block; padding:4px 9px; border-radius:999px; font-size:.74rem; font-weight:850; white-space:nowrap; }
-    .true { background:#e1f1e5; color:#23643d; } .humour { background:#fff0d6; color:#805b17; } .false { background:#fbe4e2; color:#923b34; } .pending { background:#e9e9f5; color:#4c4d83; }
-    .exercise { background:linear-gradient(135deg,#e8f1eb,#f8faf7); border:1px solid #d5e4d9; border-radius:var(--radius); padding:30px; }
-    .exercise blockquote { margin:18px 0 0; font-family:Georgia,serif; font-size:1.3rem; color:#1b4a38; }
-    .faq { display:grid; gap:10px; }
-    details { background:#fff; border:1px solid var(--line); border-radius:14px; padding:17px 20px; }
-    summary { cursor:pointer; font-weight:800; list-style:none; display:flex; justify-content:space-between; gap:15px; }
-    summary::-webkit-details-marker { display:none; }
-    summary:after { content:"+"; color:var(--green2); font-size:1.3rem; line-height:1; }
-    details[open] summary:after { content:"−"; }
-    details p { color:var(--muted); margin:13px 0 0; }
-    .identity { display:grid; grid-template-columns:1.3fr 1fr; gap:20px; }
-    .identity .card { background:var(--dark); color:#fff; border:0; }
-    .identity .card p { color:#b9c9c0; }
-    .identity dl { display:grid; grid-template-columns:130px 1fr; gap:9px 16px; margin:0; }
-    dt { color:#8da99a; font-size:.85rem; } dd { margin:0; font-weight:700; }
-    .disclaimer { color:#7a8981; font-size:.84rem; margin-top:20px; }
-    footer { background:var(--dark); color:#aebeb5; padding:32px 24px; }
-    .footer-inner { max-width:1160px; margin:auto; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:.85rem; }
-    .footer-inner strong { color:#fff; }
-    @media (max-width:760px) {
-      .nav-inner { height:64px; } .menu-btn { display:block; }
-      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; padding:18px 24px 22px; background:#101a18; flex-direction:column; align-items:flex-start; }
-      .nav-links.open { display:flex; }
-      .hero-inner { padding:75px 22px 82px; } .hero-meta { gap:18px; }
-      main { padding-left:18px; padding-right:18px; }
-      .grid-2,.identity { grid-template-columns:1fr; }
-      section { padding-top:65px; } .intro-strip { padding:19px; }
-      .card,.demo,.exercise { padding:22px; }
-      .identity dl { grid-template-columns:105px 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a18">
+<meta name="description" content="TTU 2.0 — Théorème de la Trivialité Universelle généralisée : énoncé, démonstration, applications et limites.">
+<title>TTU 2.0 — Théorème de la Trivialité Universelle</title>
+<style>
+:root{--bg:#f3f6f2;--paper:#fff;--ink:#17231f;--muted:#63736a;--green:#174f3e;--green2:#2b795b;--mint:#dfede4;--line:#dce5de;--dark:#101a18;--gold:#dfbd78;--shadow:0 18px 50px rgba(19,43,33,.08);--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}.nav{position:sticky;top:0;z-index:10;background:rgba(16,26,24,.96);color:white;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18}.navin{max-width:1160px;height:70px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:.04em}.mark{width:37px;height:37px;border:1px solid #ffffff55;border-radius:11px;display:grid;place-items:center;color:var(--gold)}.links{display:flex;gap:20px}.links a{font-size:.86rem;color:#d5dfd9;text-decoration:none}.links a:hover{color:white}.menubtn{display:none;background:transparent;border:1px solid #63736a;color:white;padding:8px 12px;border-radius:10px}
+.hero{background:radial-gradient(circle at 82% 18%,#34785a66,transparent 28%),linear-gradient(130deg,#101a18,#173d30 68%,#1d503c);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:570px;height:570px;border:1px solid #ffffff18;border-radius:50%;right:-210px;top:-280px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06}.heroin{max-width:1160px;margin:auto;padding:100px 24px 105px;position:relative;z-index:1}.eyebrow,.kicker{font-size:.73rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}.eyebrow{color:#b9d9c6}h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;letter-spacing:-.065em;max-width:900px;margin:23px 0}h1 span{color:#a9d2b9}.hero p{max-width:680px;color:#d5e2da;font-size:1.12rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;padding:12px 19px;border-radius:999px;text-decoration:none;font-weight:800;font-size:.9rem}.primary{background:#dcece3;color:#163b2e}.ghost{border:1px solid #ffffff55;color:white}.meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:52px;color:#aec4b7;font-size:.83rem}.meta strong{display:block;color:white;font-size:.95rem}
+main{max-width:1160px;margin:auto;padding:0 24px 90px}.quote{position:relative;margin-top:-32px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 26px;display:flex;gap:18px;align-items:center;z-index:2}.quote b{font:3rem Georgia;color:var(--green2);line-height:.8}.quote p{margin:0;font-size:1.05rem;font-weight:750}section{padding-top:82px}.head{max-width:760px;margin-bottom:28px}.kicker{color:var(--green2)}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em;margin:10px 0 13px}.head p{color:var(--muted);margin:0;font-size:1.02rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 7px 25px #14322508}.card h3{margin:0 0 9px;font-size:1.12rem}.card p{margin:0;color:var(--muted)}.tag{display:inline-block;background:var(--mint);color:var(--green);padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:850;margin-bottom:13px}.theorem{background:#e8f1eb;border:1px solid #cbded1;border-radius:var(--r);padding:30px;text-align:center}.theorem .label{color:var(--green);font-size:.72rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.formula{font:clamp(1.3rem,3vw,2rem) "Cambria Math",Georgia,serif;color:#163d30;margin:18px 0}.formula small{display:block;font: .85rem/1.5 system-ui;color:#5a7165;margin-top:12px}.proof{display:grid;gap:11px;counter-reset:s}.step{display:grid;grid-template-columns:44px 1fr;gap:15px;background:white;border:1px solid var(--line);border-radius:15px;padding:18px 20px}.step:before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:11px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:900}.step strong{display:block}.step p{margin:3px 0 0;color:var(--muted)}.note{border-left:4px solid var(--gold);background:#fff8e9;color:#68552f;padding:17px 20px;border-radius:0 13px 13px 0;margin-top:18px}.warning{border-left-color:#c77b60;background:#fff0eb;color:#754435}.demo{background:var(--dark);color:white;border-radius:var(--r);padding:28px}.demo p{color:#b9c9c0}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0}.controls input{width:90px;padding:10px;border-radius:10px;border:1px solid #53665c;background:#1b2b25;color:white;font:inherit}.controls button{border:0;border-radius:99px;background:#dcece3;color:#163b2e;padding:11px 16px;font-weight:850;cursor:pointer}.dots{display:flex;flex-wrap:wrap;gap:9px;padding:17px;border:1px solid #40564a;background:#17251f;border-radius:14px;min-height:60px}.dot{width:34px;height:34px;border-radius:50%;background:#b9d8c4;color:#14382b;display:grid;place-items:center;font-size:.77rem;font-weight:900}.result{color:#a9d2b9!important;margin-bottom:0}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:15px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:15px 17px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e8f0ea;color:#234c3c;font-size:.82rem}td{font-size:.92rem;color:#58685f}td:first-child{font-weight:700;color:var(--ink)}tr:last-child td{border:0}.pill{display:inline-block;padding:4px 9px;border-radius:99px;font-size:.73rem;font-weight:850;white-space:nowrap}.yes{background:#e1f1e5;color:#23643d}.maybe{background:#fff0d6;color:#805b17}.no{background:#fbe4e2;color:#923b34}.faq{display:grid;gap:10px}details{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 19px}summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:1.25rem;color:var(--green2)}details[open] summary:after{content:"−"}details p{color:var(--muted);margin:12px 0 0}.identity{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.darkcard{background:var(--dark);color:white;border:0}.darkcard p{color:#b9c9c0}.darkcard dl{display:grid;grid-template-columns:125px 1fr;gap:8px 12px;margin:0}.darkcard dt{color:#8da99a;font-size:.86rem}.darkcard dd{margin:0;font-weight:750}.small{font-size:.83rem;color:#7a8981;margin-top:17px}footer{background:var(--dark);color:#aebeb5;padding:30px 24px}.foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.84rem}.foot strong{color:white}
+@media(max-width:760px){.navin{height:64px}.menubtn{display:block}.links{display:none;position:absolute;top:64px;left:0;right:0;background:#101a18;padding:18px 24px 22px;flex-direction:column}.links.open{display:flex}.heroin{padding:75px 22px 80px}main{padding:0 18px 70px}.grid,.identity{grid-template-columns:1fr}section{padding-top:64px}.card,.demo{padding:21px}.meta{gap:17px}.darkcard dl{grid-template-columns:105px 1fr}}
+</style>
 </head>
 <body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#accueil"><span class="brand-mark">TTU</span><span>THÉORÈME DE DERISCHEBOURG</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#presentation">Présentation</a><a href="#theoreme">Énoncé</a><a href="#demonstration">Démonstration</a><a href="#limites">Limites</a><a href="#faq">FAQ</a>
-      </div>
-    </div>
-  </nav>
+<nav class="nav"><div class="navin">
+<a class="brand" href="#accueil"><span class="mark">TTU</span><span>THÉORÈME DE DERISCHEBOURG</span></a>
+<button class="menubtn" id="menubtn" aria-expanded="false">Menu</button>
+<div class="links" id="links"><a href="#idee">Le principe</a><a href="#enonce">Énoncé</a><a href="#preuve">Démonstration</a><a href="#domaines">Domaines</a><a href="#limites">Limites</a><a href="#faq">FAQ</a></div>
+</div></nav>
+<header class="hero" id="accueil"><div class="heroin">
+<div class="eyebrow">TTU 2.0 · Version généralisée</div>
+<h1>La Trivialité<br><span>Universelle.</span></h1>
+<p>Un même principe formel, quel que soit le domaine mathématique : si l'on ne distingue plus les objets admissibles, ils appartiennent tous à une seule classe d'équivalence.</p>
+<div class="actions"><a class="btn primary" href="#enonce">Découvrir le principe ↓</a><a class="btn ghost" href="#preuve">Lire la démonstration</a></div>
+<div class="meta"><div><strong>TTU 2.0</strong>Version généralisée</div><div><strong>Romain Derischebourg</strong>Auteur de la présentation</div><div><strong>26 novembre 2026</strong>Version de présentation</div></div>
+</div></header>
+<main>
+<div class="quote"><b>“</b><p>Quel que soit le problème, il existe toujours un point de vue depuis lequel tout devient trivial.</p></div>
 
-  <header class="hero" id="accueil">
-    <div class="hero-inner">
-      <div class="eyebrow">Une idée. Une relation. Une seule classe.</div>
-      <h1>Théorème de la<br><span>Trivialité Universelle.</span></h1>
-      <p>Le TTU explore une idée simple : toute distinction peut disparaître si l'on choisit de regrouper tous les éléments dans une seule et même classe d'équivalence.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#theoreme">Découvrir le théorème ↓</a>
-        <a class="btn btn-ghost" href="#demonstration">Voir la démonstration</a>
-      </div>
-      <div class="hero-meta">
-        <div><strong>TTU</strong>Nom court</div>
-        <div><strong>Romain Derischebourg</strong>Auteur de la présentation</div>
-        <div><strong>Version 1.0</strong>26 novembre 2026</div>
-      </div>
-    </div>
-  </header>
+<section id="idee"><div class="head"><div class="kicker">01 — Le principe</div><h2>Un cadre commun à toutes les mathématiques.</h2><p>Le TTU 2.0 généralise la présentation initiale : au lieu de partir d'un ensemble quelconque E, on part de l'ensemble des objets admissibles associés à un problème mathématique.</p></div>
+<div class="grid">
+<article class="card"><span class="tag">Point de départ</span><h3>Un problème mathématique P</h3><p>On considère un problème P et un ensemble E<sub>P</sub> qui rassemble les objets que l'on souhaite étudier : nombres, fonctions, suites, matrices, figures, événements ou solutions candidates.</p></article>
+<article class="card"><span class="tag">Opération TTU</span><h3>Ne plus distinguer les objets</h3><p>On définit sur E<sub>P</sub> la relation universelle : chaque objet est déclaré équivalent à tous les autres. Le quotient rassemble alors tous les objets dans une seule classe.</p></article>
+</div></section>
 
-  <main>
-    <div class="intro-strip">
-      <div class="quote-mark">“</div>
-      <p>Tout est compliqué. Sauf si tu appliques le TTU.</p>
-    </div>
+<section id="enonce"><div class="head"><div class="kicker">02 — Énoncé généralisé</div><h2>Le TTU 2.0.</h2><p>La formulation est indépendante de la nature des éléments. La seule hypothèse nécessaire est que l'ensemble des objets considéré ne soit pas vide.</p></div>
+<div class="card" style="margin-bottom:18px"><h3>Définition — ensemble associé à un problème</h3><p>Soit P un problème mathématique. On note E<sub>P</sub> un ensemble non vide d'objets admissibles ou d'objets étudiés pour ce problème.</p></div>
+<div class="theorem"><div class="label">Théorème de la trivialisation universelle généralisée</div>
+<div class="formula">Pour tout ensemble non vide E<sub>P</sub>, la relation définie par<br>∀ x, y ∈ E<sub>P</sub>, x ∼<sub>P</sub> y<br>est une relation d'équivalence et son quotient est un singleton.</div>
+<div class="formula">E<sub>P</sub> / ∼<sub>P</sub> = {E<sub>P</sub>}<br>|E<sub>P</sub> / ∼<sub>P</sub>| = 1
+<small>La conclusion ne dépend ni du domaine mathématique, ni du nombre d'éléments de E<sub>P</sub>.</small></div></div>
+</section>
 
-    <section id="presentation">
-      <div class="section-head">
-        <div class="kicker">01 — L'idée</div>
-        <h2>La trivialité est une question de point de vue.</h2>
-        <p>Le Théorème de la Trivialité Universelle, également surnommé Théorème de Derischebourg, joue sur une idée familière en mathématiques : une difficulté peut parfois sembler disparaître lorsqu'on change de point de vue, reformule le problème ou choisit de ne plus distinguer certains objets.</p>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <span class="tag">Version humoristique</span>
-          <h3>La punchline du TTU</h3>
-          <p>« Toute difficulté mathématique peut être considérée comme triviale dès lors que l'on adopte le point de vue approprié. »</p>
-          <p style="margin-top:12px">Cette formule est une punchline, et non un théorème mathématique général.</p>
-        </article>
-        <article class="card">
-          <span class="tag">Socle mathématique</span>
-          <h3>Une opération précise</h3>
-          <p>Pour donner au projet un contenu rigoureux, on identifie tous les éléments d'un ensemble au moyen d'une relation d'équivalence, puis on considère l'ensemble quotient.</p>
-        </article>
-      </div>
-    </section>
+<section id="preuve"><div class="head"><div class="kicker">03 — Démonstration</div><h2>La preuve reste universelle.</h2><p>La démonstration est exactement la même quelle que soit la nature des objets du problème.</p></div>
+<div class="proof">
+<div class="step"><div><strong>Réflexivité</strong><p>Pour tout x ∈ E<sub>P</sub>, on a x ∼<sub>P</sub> x, puisque la relation est vraie pour toutes les paires d'éléments.</p></div></div>
+<div class="step"><div><strong>Symétrie</strong><p>Pour tous x, y ∈ E<sub>P</sub>, x ∼<sub>P</sub> y et y ∼<sub>P</sub> x. La symétrie est donc vérifiée.</p></div></div>
+<div class="step"><div><strong>Transitivité</strong><p>Pour tous x, y, z ∈ E<sub>P</sub>, si x ∼<sub>P</sub> y et y ∼<sub>P</sub> z, alors x ∼<sub>P</sub> z, puisque tous les éléments sont liés.</p></div></div>
+<div class="step"><div><strong>Unicité de la classe</strong><p>E<sub>P</sub> étant non vide, choisissons a ∈ E<sub>P</sub>. Tout x ∈ E<sub>P</sub> vérifie x ∼<sub>P</sub> a. La classe de a est donc E<sub>P</sub> tout entier. Il n'existe qu'une classe.</p></div></div>
+</div><div class="note"><strong>Conclusion.</strong> ∼<sub>P</sub> est une relation d'équivalence et E<sub>P</sub>/∼<sub>P</sub> = {E<sub>P</sub>}. Le quotient est un singleton. ∎</div>
+</section>
 
-    <section id="theoreme">
-      <div class="section-head">
-        <div class="kicker">02 — Énoncé mathématique</div>
-        <h2>Le théorème, au sens formel.</h2>
-        <p>On appelle ici « ensemble trivial » un ensemble qui contient exactement un élément : un singleton.</p>
-      </div>
-      <div class="grid-2" style="margin-bottom:20px">
-        <article class="card">
-          <h3>Définition — relation universelle</h3>
-          <p>Soit E un ensemble. On définit la relation ~ par x ~ y pour tous x, y appartenant à E. Autrement dit, ~ = E × E.</p>
-        </article>
-        <article class="card">
-          <h3>Hypothèse essentielle</h3>
-          <p>L'ensemble E doit être non vide. C'est cette hypothèse qui garantit l'existence d'au moins une classe d'équivalence.</p>
-        </article>
-      </div>
-      <div class="theorem">
-        <div class="label">Théorème de trivialisation universelle par quotient</div>
-        <div class="formula">Pour tout ensemble non vide E, la relation universelle est une relation d'équivalence et le quotient E / ~ est un singleton.</div>
-        <div class="formula">∀ x, y ∈ E : x ~ y<br><br>E / ~ = {E} &nbsp; et &nbsp; |E / ~| = 1
-          <small>Tous les éléments de E appartiennent à une seule classe d'équivalence.</small>
-        </div>
-      </div>
-    </section>
+<section id="experience"><div class="head"><div class="kicker">04 — Expérience interactive</div><h2>La taille de l'ensemble ne change rien.</h2><p>Choisis un nombre d'objets. La relation universelle les regroupe tous dans une seule classe.</p></div>
+<div class="demo"><h3 style="margin:0">Visualiser la trivialisation</h3><p>Chaque cercle représente un élément distinct avant le passage au quotient.</p>
+<div class="controls"><label for="number">Nombre d'éléments :</label><input id="number" type="number" min="1" max="40" value="8"><button id="run">Appliquer ∼</button></div>
+<div class="dots" id="dots"></div><p class="result" id="result" aria-live="polite"></p></div></section>
 
-    <section id="demonstration">
-      <div class="section-head">
-        <div class="kicker">03 — Démonstration</div>
-        <h2>Quatre étapes, une seule classe.</h2>
-        <p>Vérifions que la relation universelle est bien une relation d'équivalence, puis déterminons son quotient.</p>
-      </div>
-      <div class="proof">
-        <div class="proof-step"><div><strong>Réflexivité</strong><p>Pour tout x ∈ E, x ~ x, puisque la relation identifie toutes les paires d'éléments.</p></div></div>
-        <div class="proof-step"><div><strong>Symétrie</strong><p>Si x ~ y, alors y ~ x. En fait, les deux relations sont vraies pour tous x et y de E.</p></div></div>
-        <div class="proof-step"><div><strong>Transitivité</strong><p>Si x ~ y et y ~ z, alors x ~ z. La relation universelle vérifie immédiatement cette propriété.</p></div></div>
-        <div class="proof-step"><div><strong>Une seule classe</strong><p>Puisque E est non vide, choisissons a ∈ E. Pour tout x ∈ E, on a x ~ a. La classe d'équivalence de a est donc E tout entier. Tous les éléments appartiennent à cette même classe : il n'en existe qu'une.</p></div></div>
-      </div>
-      <div class="note"><strong>Conclusion.</strong> Le quotient ne contient qu'une classe, celle de E. Ainsi E / ~ = {E}, qui est un singleton. ∎</div>
-      <div class="card" style="margin-top:20px">
-        <h3>Pourquoi E doit-il être non vide ?</h3>
-        <p>Si E est vide, il n'existe aucun élément et donc aucune classe d'équivalence. Le quotient est alors vide, et non un singleton. L'hypothèse de non-vacuité est indispensable.</p>
-      </div>
-    </section>
+<section id="domaines"><div class="head"><div class="kicker">05 — Portée disciplinaire</div><h2>Un principe transversal.</h2><p>Le cadre peut être formulé dans n'importe quelle branche dès lors que l'on a identifié un ensemble non vide d'objets à étudier.</p></div>
+<div class="grid">
+<article class="card"><span class="tag">Analyse</span><h3>Fonctions et suites</h3><p>On peut prendre comme E<sub>P</sub> un ensemble de fonctions, de suites ou de candidats à une limite. Le quotient universel les place dans une seule classe.</p></article>
+<article class="card"><span class="tag">Algèbre</span><h3>Groupes, anneaux et matrices</h3><p>On peut considérer l'ensemble sous-jacent des éléments, matrices ou structures étudiées. Attention : le quotient ne conserve pas automatiquement les opérations.</p></article>
+<article class="card"><span class="tag">Géométrie</span><h3>Points, figures et transformations</h3><p>Les objets géométriques peuvent être pris comme éléments de l'ensemble E<sub>P</sub>, puis identifiés par la relation universelle.</p></article>
+<article class="card"><span class="tag">Arithmétique</span><h3>Nombres et entiers</h3><p>Un ensemble non vide de nombres peut être quotienté par la relation qui rend tous ses éléments équivalents.</p></article>
+<article class="card"><span class="tag">Probabilités</span><h3>Événements et variables</h3><p>On peut considérer un ensemble d'événements ou de variables aléatoires. Le quotient universel oublie leurs différences.</p></article>
+<article class="card"><span class="tag">Équations</span><h3>Solutions et candidats</h3><p>Un ensemble non vide de solutions ou de candidats peut être regroupé en une seule classe, sans pour autant calculer ni caractériser ces solutions.</p></article>
+</div></section>
 
-    <section id="experience">
-      <div class="section-head">
-        <div class="kicker">04 — Visualisation</div>
-        <h2>Une multitude d'éléments, une seule classe.</h2>
-        <p>Modifie le nombre d'éléments : le quotient par la relation universelle conserve toujours une seule classe, dès lors que l'ensemble est non vide.</p>
-      </div>
-      <div class="demo">
-        <h3 style="margin:0;font-size:1.35rem">Expérience du quotient</h3>
-        <p>Choisis la taille de l'ensemble E. Chaque point représente un élément distinct avant quotient.</p>
-        <div class="demo-controls">
-          <label for="count">Nombre d'éléments :</label>
-          <input id="count" type="number" min="1" max="30" value="8">
-          <button id="apply">Appliquer la relation ~</button>
-        </div>
-        <div id="dots" class="dots" aria-label="Éléments de l'ensemble"></div>
-        <div class="arrow-note" id="result">Après quotient : une seule classe d'équivalence, notée [E] = E.</div>
-      </div>
-    </section>
+<section id="interpretation"><div class="head"><div class="kicker">06 — Interprétation</div><h2>Ce que l'on gagne… et ce que l'on perd.</h2></div>
+<div class="grid">
+<article class="card"><span class="tag">Conséquence 1</span><h3>Indépendance du domaine</h3><p>La preuve ne fait intervenir aucune propriété particulière des nombres, fonctions, matrices ou figures. Elle dépend uniquement de la définition de la relation universelle.</p></article>
+<article class="card"><span class="tag">Conséquence 2</span><h3>Perte totale des distinctions</h3><p>Si E<sub>P</sub> contient au moins deux éléments, la projection canonique vers le quotient n'est pas injective : des éléments distincts deviennent indiscernables dans le quotient.</p></article>
+</div>
+<div class="note warning"><strong>Point essentiel :</strong> le TTU simplifie le quotient en effaçant les distinctions. Il ne simplifie pas nécessairement le problème initial et ne fournit pas, à lui seul, une solution.</div>
+</section>
 
-    <section id="consequences">
-      <div class="section-head">
-        <div class="kicker">05 — Interprétation</div>
-        <h2>Ce que le TTU implique — et ce qu'il ne dit pas.</h2>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <span class="tag">Corollaire 1</span>
-          <h3>Indépendance de la taille</h3>
-          <p>La conclusion ne dépend pas du nombre d'éléments de E : deux éléments ou une infinité d'éléments sont tous placés dans la même classe.</p>
-        </article>
-        <article class="card">
-          <span class="tag">Corollaire 2</span>
-          <h3>Perte d'information</h3>
-          <p>La projection canonique q : E → E / ~ envoie chaque élément sur l'unique classe. Si E possède au moins deux éléments, q n'est pas injective.</p>
-        </article>
-      </div>
-      <div class="note">La trivialisation est obtenue en supprimant toutes les distinctions entre éléments. On ne prouve pas que l'ensemble initial était simple ; on construit un quotient qui ne retient plus ces différences.</div>
-    </section>
+<section id="limites"><div class="head"><div class="kicker">07 — Hypothèses et limites</div><h2>Universel ne signifie pas sans conditions.</h2><p>Pour éviter toute ambiguïté, il faut distinguer le résultat formel de ses interprétations humoristiques ou de ses applications éventuelles.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Affirmation</th><th>Statut</th><th>Précision</th></tr></thead><tbody>
+<tr><td>Le quotient universel d'un ensemble non vide est un singleton.</td><td><span class="pill yes">Vrai</span></td><td>C'est le résultat démontré.</td></tr>
+<tr><td>Le principe peut être formulé dans toutes les branches.</td><td><span class="pill yes">Vrai</span></td><td>Il suffit de choisir un ensemble non vide d'objets étudiés.</td></tr>
+<tr><td>Le TTU résout automatiquement tout problème.</td><td><span class="pill no">Faux</span></td><td>Le quotient ne calcule pas les objets et ne répond pas à la question initiale.</td></tr>
+<tr><td>Le quotient conserve toutes les propriétés initiales.</td><td><span class="pill no">Faux</span></td><td>Les propriétés et opérations peuvent être perdues. Une compatibilité supplémentaire est nécessaire pour définir certaines structures quotient.</td></tr>
+<tr><td>Le nom TTU est une appellation académique reconnue.</td><td><span class="pill maybe">Non établi</span></td><td>Il s'agit du nom proposé pour ce projet.</td></tr>
+</tbody></table></div>
+<div class="note">Si E<sub>P</sub> est vide, son quotient est vide et non un singleton. De plus, dans une structure algébrique, la relation universelle n'est pas automatiquement compatible avec les opérations : elle ne définit donc pas toujours un quotient de même nature.</div>
+<p class="small">Le résultat formel est une conséquence élémentaire des définitions classiques des relations d'équivalence et des ensembles quotients. Cette présentation ne revendique ni nouveauté mathématique, ni priorité historique, ni validation par les pairs.</p>
+</section>
 
-    <section id="exercices">
-      <div class="section-head">
-        <div class="kicker">06 — Dans les exercices</div>
-        <h2>Le TTU dans une copie.</h2>
-        <p>Le nom est volontairement humoristique. Il peut servir de clin d'œil, mais ne remplace pas une justification mathématique valable.</p>
-      </div>
-      <div class="exercise">
-        <span class="tag">Version humoristique</span>
-        <blockquote>« Par le théorème de Derischebourg, le résultat est trivial. »</blockquote>
-        <p style="color:#62766a;margin:16px 0 0">Version pseudo-académique : « Le résultat découle immédiatement du principe de trivialité universelle (TTU). »</p>
-        <p style="color:#62766a;margin:8px 0 0">Version mathématiquement recevable : « En quotientant E par la relation universelle, on obtient un singleton », à condition que E soit non vide et que le problème porte bien sur un ensemble et son quotient.</p>
-      </div>
-      <p class="disclaimer">Dans une copie d'examen, invoquer le TTU ne justifie aucune étape générale. Un correcteur attend un théorème reconnu, ses hypothèses et une démonstration adaptée. La formule est à réserver à l'humour.</p>
-    </section>
+<section id="faq"><div class="head"><div class="kicker">08 — Questions fréquentes</div><h2>Comprendre le TTU 2.0.</h2></div><div class="faq">
+<details><summary>Le TTU fonctionne-t-il vraiment pour toutes les mathématiques ?</summary><p>Le résultat abstrait s'applique à tout ensemble non vide, quelle que soit la nature de ses éléments. Cela ne signifie pas que le quotient conserve les propriétés propres à chaque domaine.</p></details>
+<details><summary>Peut-il résoudre une intégrale ou une équation ?</summary><p>Non, pas à lui seul. Il peut regrouper les fonctions ou les solutions dans une classe, mais il ne calcule pas l'intégrale et ne détermine pas les solutions.</p></details>
+<details><summary>Pourquoi parler de théorème universel ?</summary><p>Parce que l'énoncé ne dépend d'aucune structure particulière sur les éléments de l'ensemble. Il s'applique à tout ensemble non vide.</p></details>
+<details><summary>Qu'est-ce qui change par rapport à la première version ?</summary><p>La première version présentait le quotient universel d'un ensemble E. La version 2.0 explicite le rôle d'un ensemble E<sub>P</sub> associé à un problème mathématique et montre comment le même énoncé transversal peut être formulé dans différents domaines.</p></details>
+<details><summary>Peut-on l'utiliser dans une copie d'examen ?</summary><p>Le résultat sur les ensembles quotients peut être utilisé si le contexte s'y prête et si les hypothèses sont vérifiées. La formule humoristique ne remplace jamais une démonstration attendue.</p></details>
+<details><summary>Est-ce un résultat inédit ?</summary><p>Non : la démonstration découle directement des définitions classiques. La contribution de ce projet est sa présentation sous le nom TTU et son angle pédagogique et humoristique.</p></details>
+</div></section>
 
-    <section id="limites">
-      <div class="section-head">
-        <div class="kicker">07 — Domaine de validité</div>
-        <h2>La rigueur avant la punchline.</h2>
-        <p>Le résultat formel est un fait élémentaire de théorie des ensembles et des relations d'équivalence. Voici les limites à garder en tête.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Affirmation</th><th>Statut</th><th>Explication</th></tr></thead>
-          <tbody>
-            <tr><td>Le quotient universel d'un ensemble non vide est un singleton.</td><td><span class="status true">Vrai</span></td><td>C'est le résultat démontré.</td></tr>
-            <tr><td>Tout exercice de mathématiques est trivial.</td><td><span class="status humour">Humour</span></td><td>Ce n'est pas une conséquence mathématique.</td></tr>
-            <tr><td>On peut supprimer les hypothèses d'un problème.</td><td><span class="status false">Faux</span></td><td>Les hypothèses déterminent la portée du résultat.</td></tr>
-            <tr><td>Une reformulation peut simplifier un problème.</td><td><span class="status pending">Selon le cas</span></td><td>Il faut le démontrer dans chaque contexte.</td></tr>
-            <tr><td>Le TTU est universellement reconnu.</td><td><span class="status pending">Non établi</span></td><td>Le nom est une appellation proposée ici.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer">Cette présentation ne revendique ni découverte historique, ni priorité scientifique, ni nouveauté mathématique. Elle n'a pas été évaluée par les pairs.</p>
-    </section>
-
-    <section id="faq">
-      <div class="section-head">
-        <div class="kicker">08 — Questions fréquentes</div>
-        <h2>Le TTU en quelques réponses.</h2>
-      </div>
-      <div class="faq">
-        <details><summary>Qui a créé le TTU ?</summary><p>Le nom TTU et le surnom « Théorème de Derischebourg » sont les appellations retenues pour ce projet et cette présentation. Le résultat sous-jacent est classique.</p></details>
-        <details><summary>Est-ce que je peux l'utiliser dans un examen ?</summary><p>Comme blague, oui. Comme justification mathématique générale, non. Il faut donner un argument valable et vérifier les hypothèses.</p></details>
-        <details><summary>Le TTU s'applique-t-il aux intégrales, suites, matrices ou fonctions ?</summary><p>La phrase humoristique peut être utilisée dans n'importe quel chapitre. Le théorème formel concerne uniquement un ensemble et son quotient par la relation universelle.</p></details>
-        <details><summary>Est-ce un résultat inédit ?</summary><p>Aucune revendication de nouveauté n'est faite. La démonstration découle directement des définitions classiques.</p></details>
-        <details><summary>Quelle est la devise ?</summary><p>« Tout est compliqué. Sauf si tu appliques le TTU. » À prendre avec humour.</p></details>
-      </div>
-    </section>
-
-    <section id="identite">
-      <div class="section-head">
-        <div class="kicker">09 — Identité du projet</div>
-        <h2>Le projet TTU.</h2>
-      </div>
-      <div class="identity">
-        <div class="card">
-          <div class="eyebrow">Universal Triviality Theorem</div>
-          <h3 style="font-size:1.8rem;margin:14px 0">Théorème de la Trivialité Universelle</h3>
-          <p>Une présentation pédagogique et humoristique autour d'un résultat élémentaire de théorie des ensembles.</p>
-        </div>
-        <div class="card">
-          <dl>
-            <dt>Nom court</dt><dd>TTU</dd>
-            <dt>Surnom</dt><dd>Théorème de Derischebourg</dd>
-            <dt>Auteur</dt><dd>Romain Derischebourg</dd>
-            <dt>Affiliation</dt><dd>Indépendant</dd>
-            <dt>Version</dt><dd>1.0 — 26 novembre 2026</dd>
-            <dt>Licence prévue</dt><dd>CC BY 4.0</dd>
-          </dl>
-        </div>
-      </div>
-      <p class="disclaimer">Note éditoriale : le nom TTU ne doit pas être présenté comme une appellation académique officiellement reconnue.</p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div><strong>TTU — Théorème de la Trivialité Universelle</strong><br>Une idée à prendre avec humour. Une démonstration à prendre au sérieux.</div>
-      <div>© 2026 Romain Derischebourg · Présentation indépendante</div>
-    </div>
-  </footer>
-
-  <script>
-    const countInput = document.getElementById('count');
-    const dots = document.getElementById('dots');
-    const result = document.getElementById('result');
-    function renderQuotient() {
-      const n = Math.max(1, Math.min(30, Number.parseInt(countInput.value, 10) || 1));
-      countInput.value = n;
-      dots.replaceChildren();
-      for (let i = 1; i <= n; i++) {
-        const dot = document.createElement('span');
-        dot.className = 'dot';
-        dot.textContent = i;
-        dot.title = `Élément ${i} de E`;
-        dots.appendChild(dot);
-      }
-      result.textContent = `E contient ${n} élément${n > 1 ? 's' : ''} distinct${n > 1 ? 's' : ''}. Après quotient par ~ : une seule classe d'équivalence [E] = E.`;
-    }
-    document.getElementById('apply').addEventListener('click', renderQuotient);
-    countInput.addEventListener('keydown', e => { if (e.key === 'Enter') renderQuotient(); });
-    renderQuotient();
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }));
-  </script>
-</body>
-</html>
+<section id="identite"><div class="head"><div class="kicker">09 — Identité</div><h2>Le projet TTU.</h2></div>
+<div class="identity">
+<div class="card darkcard"><div class="eyebrow">Universal Triviality Theorem</div><h3 style="font-size:1.8rem;line-height:1.15;margin:15px 0">Théorème de la Trivialité Universelle</h3><p>Un principe transversal de trivialisation par relation universelle, présenté avec ses hypothèses, sa démonstration et ses limites.</p></div>
+<div class="card darkcard"><dl><dt>Nom court</dt><dd>TTU 2.0</dd><dt>Surnom</dt><dd>Théorème de Derischebourg</dd><dt>Auteur</dt><dd>Romain Derischebourg</dd><dt>Affiliation</dt><dd>Indépendant</dd><dt>Version</dt><dd>2.0 — 26 novembre 2026</dd><dt>Licence prévue</dt><dd>CC BY 4.0</dd></dl></div>
+</div><p class="small">Note éditoriale : le nom TTU est une appellation proposée pour cette présentation et ne doit pas être présenté comme un nom officiellement reconnu par la communauté mathématique.</p>
+</section>
+</main>
+<footer><div class="foot"><div><strong>TTU 2.0 — Théorème de la Trivialité Universelle</strong><br>Tout regrouper. Comprendre ce que l'on perd.</div><div>© 2026 Romain Derischebourg · Présentation indépendante</div></div></footer>
+<script>
+const input=document.getElementById('number'),dots=document.getElementById('dots'),result=document.getElementById('result');
+function draw(){const n=Math.max(1,Math.min(40,Number.parseInt(input.value,10)||1));input.value=n;dots.replaceChildren();for(let i=1;i<=n;i++){const el=document.createElement('span');el.className='dot';el.textContent=i;el.title='Élément '+i;dots.appendChild(el)}result.textContent=`Eₚ contient ${n} élément${n>1?'s':''}. Après quotient par la relation universelle : une seule classe [Eₚ] = Eₚ.`}
+document.getElementById('run').addEventListener('click',draw);input.addEventListener('keydown',e=>{if(e.key==='Enter')draw()});draw();
+const menu=document.getElementById('menubtn'),links=document.getElementById('links');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+</script>
+</body></html>
